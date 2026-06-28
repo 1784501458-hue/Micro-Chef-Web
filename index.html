@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MICRO-CHEF</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="home-screen" class="screen home-screen active">
+      <button class="start-btn" id="start-btn" aria-label="Avvia gioco"></button>
+      
+      <div class="insects-wrap">
+        <div class="roam r1"><div class="insect i1" aria-hidden="true"></div></div>
+        <div class="roam r2"><div class="insect i2" aria-hidden="true"></div></div>
+        <div class="roam r3"><div class="insect i3" aria-hidden="true"></div></div>
+        <div class="roam r4"><div class="insect i4" aria-hidden="true"></div></div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen">
+      <div class="hint-banner" id="hint-banner"></div>
+
+      <div class="order-container">
+        <div class="order-card" id="order-card">
+          <div class="card-header">
+            <div class="order-number" id="order-number"></div>
+            <div class="guest-name" id="guest-name"></div>
+          </div>
+          <div class="card-illustration-zone" aria-hidden="true"></div>
+          <div class="card-menu">
+            <div class="menu-title">MENU DI SOPRAVVIVENZA :</div>
+            <ul id="order-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <section id="meadow" class="meadow"></section>
+
+      <div class="status-terminal" id="status-terminal"></div>
+
+      <section class="bento-wrapper" id="bento-wrapper">
+        <div class="bento-slot" id="bento-slot"></div>
+        <img id="bento-box" src="assets/bento_box.png" alt="Scatola bento" class="bento-box" draggable="false" />
+        <img id="bento-lid" src="assets/bento_lid.png" alt="Coperchio bento" class="bento-lid" draggable="false" />
+        <div id="bento-stamp" class="bento-stamp"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="receipt-ticket" class="print-only">
+    <div class="ticket-header">
+      <h1>MICRO-CHEF</h1>
+      <p>LABORATORIO</p>
+      <div class="divider"></div>
+      <div class="ticket-meta">
+        <p>DATA: <span id="print-date"></span></p>
+        <p>ORA:  <span id="print-time"></span></p>
+        <p>ID:   <span id="print-id"></span></p>
+      </div>
+      <div class="divider"></div>
+    </div>
+
+    <div class="ticket-body">
+      <p class="label">OSPITE:</p>
+      <h2 id="print-guest-name"></h2>
+      
+      <div class="divider"></div>
+      <p class="label" style="text-align: center;">MODULO DI SOPRAVVIVENZA</p>
+      
+      <div class="ticket-svg">
+        <img id="print-specimen-illus" src="" alt="Modulo Specimen" width="120" />
+      </div>
+      <p class="coords">Ingredienti d'habitat d'origine generati:</p>
+      <p id="print-ingredient-list" class="compact-list"></p>
+    </div>
+
+    <div class="ticket-footer">
+      <div class="divider"></div>
+      <p>[ SCAN FOR DATABASE ]</p>
+      <div class="ticket-svg">
+        <img id="print-qrcode" src="" alt="Wiki QR Code" width="100" height="100" />
+      </div>
+      <p style="margin-top:10px;">>>> END OF TRANSMISSION</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

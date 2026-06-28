@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Space+Mono:wght@400;700&family=Special+Elite&display=swap');
+
+:root {
+  --paper-shadow: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.3));
+  --card-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; width: 100%; height: 100%; overflow: hidden;
+  font-family: "Space Mono", monospace; user-select: none;
+  background-color: transparent; 
+}
+
+#app { width: 100vw; height: 100vh; position: relative; }
+.screen { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; }
+.screen.active { opacity: 1; pointer-events: auto; }
+
+.home-screen { background: url("assets/cover_bg.png") center / cover no-repeat; }
+
+.start-btn {
+  position: absolute; bottom: 40px; right: 40px; z-index: 10;
+  width: min(30vw, 250px); aspect-ratio: 3.8 / 1; border: none;
+  background: url("assets/start_tag.png") center / contain no-repeat;
+  cursor: pointer; filter: var(--paper-shadow); transition: transform 0.2s ease;
+}
+.start-btn:hover { transform: scale(1.05); }
+
+/* === 昆虫满屏飞舞 === */
+.insects-wrap { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.roam { position: absolute; inset: 0; pointer-events: none; }
+.r1 { animation: roam1 22s ease-in-out infinite alternate; }
+.r2 { animation: roam2 30s linear infinite alternate; }
+.r3 { animation: roam3 26s ease-in-out infinite alternate; }
+.r4 { animation: roam4 18s ease-in-out infinite alternate; }
+@keyframes roam1 { 0% { transform: translate(0, 0); } 100% { transform: translate(55vw, 30vh); } }
+@keyframes roam2 { 0% { transform: translate(0, 0); } 100% { transform: translate(35vw, -25vh); } }
+@keyframes roam3 { 0% { transform: translate(0, 0); } 100% { transform: translate(-45vw, 35vh); } }
+@keyframes roam4 { 0% { transform: translate(0, 0); } 50% { transform: translate(-25vw, -30vh); } 100% { transform: translate(-10vw, 20vh); } }
+
+.insect {
+  position: absolute; width: min(20vw, 180px); aspect-ratio: 1;
+  background-position: center; background-repeat: no-repeat; background-size: contain;
+  filter: var(--paper-shadow); 
+}
+.i1 { left: 5%; top: 15%; background-image: url("assets/insect_apollo.png"); animation: flutter1 3s ease-in-out infinite; }
+.i2 { left: 15%; top: 75%; background-image: url("assets/insect_rosalia.png"); animation: crawl 5s ease-in-out infinite; }
+.i3 { right: 10%; top: 20%; background-image: url("assets/insect_phengaris.png"); animation: flutter2 4s ease-in-out infinite; }
+.i4 { right: 20%; top: 60%; background-image: url("assets/insect_bombus.png"); animation: buzz 0.8s ease-in-out infinite; }
+
+@keyframes flutter1 { 0%, 100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-15px); } }
+@keyframes flutter2 { 0%, 100% { transform: rotate(10deg) translateY(0) scale(1); } 50% { transform: rotate(-5deg) translateY(-20px) scale(1.05); } }
+@keyframes crawl { 0%, 100% { transform: rotate(0deg) translateX(0); } 50% { transform: rotate(3deg) translateX(10px); } }
+@keyframes buzz { 0%, 100% { transform: rotate(0deg) translate(0, 0); } 25% { transform: rotate(3deg) translate(3px, -3px); } 50% { transform: rotate(-3deg) translate(-3px, 3px); } 75% { transform: rotate(1deg) translate(-2px, -2px); } }
+
+/* === 游戏页与UI === */
+.game-screen { background: url("assets/bg_meadow.png") center / cover no-repeat; }
+.game-screen::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.65); opacity: 0; pointer-events: none; transition: opacity 1.2s ease; z-index: 500; }
+.game-screen.cinematic::after { opacity: 1; }
+
+.order-container { position: absolute; top: 30px; left: 30px; width: 280px; height: 450px; z-index: 300; }
+.bg-card-1, .bg-card-2 { position: absolute; inset: 0; background-size: contain; background-repeat: no-repeat; filter: blur(5px) brightness(0.85); z-index: 1; pointer-events: none; }
+.bg-card-1 { top: 15px; left: 15px; transform: rotate(6deg); }
+.bg-card-2 { top: 8px; left: 8px; transform: rotate(-3deg); opacity: 0.8; }
+
+.order-card { position: absolute; inset: 0; background-size: contain; background-repeat: no-repeat; filter: none !important; z-index: 2; display: flex; flex-direction: column; padding: 55px 25px 30px 25px; color: #000; filter: drop-shadow(0 15px 20px rgba(0,0,0,0.3)); }
+.card-header { height: 25%; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; }
+.order-number { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: bold; margin-bottom: 8px; }
+.guest-name { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; white-space: nowrap; overflow: hidden; text-align: center; transition: font-size 0.3s ease; }
+.card-illustration-zone { flex-grow: 1; }
+.card-menu { height: 45%; font-family: 'Space Mono', monospace; padding-left: 15px;}
+.menu-title { font-size: 13px; font-weight: bold; margin-bottom: 8px; }
+.order-card ul { margin: 0; padding: 0; list-style: none; }
+.order-card li { display: flex; align-items: center; gap: 6px; margin: 6px 0; font-size: 13px; cursor: help; }
+.order-card li.done { opacity: 0.4; text-decoration: line-through; }
+.check-dot { width: 12px; height: 12px; border: 1px solid #000; display: grid; place-items: center; font-size: 10px; }
+
+/* === 植物交互 === */
+.meadow { position: absolute; inset: 0; z-index: 5; }
+.forage-item { position: absolute; cursor: grab; transform-origin: center center; left: var(--pos-x); top: var(--pos-y); width: var(--size); z-index: var(--z); opacity: 0; transform: translateY(80px) scale(0.3) rotate(var(--rot)); transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease; filter: var(--paper-shadow); -webkit-user-drag: none; }
+.forage-item.spawned { opacity: 1; transform: translateY(0) scale(1) rotate(var(--rot)); }
+.forage-item.spawned:hover { animation: swing 1.5s ease-in-out infinite; z-index: 900 !important; }
+.forage-item:active { cursor: grabbing; }
+.forage-item.dragging { animation: none !important; transition: none !important; z-index: 9999 !important; transform: scale(1.1) rotate(var(--rot)) !important; filter: drop-shadow(0 20px 20px rgba(0,0,0,0.5)) !important; }
+.forage-item.packed { pointer-events: none; transition: none !important; animation: none !important; opacity: 1 !important; transform: translate(-50%, -50%) scale(0.95) rotate(var(--rot)) !important; }
+
+/* === 便当盒与印章 === */
+.bento-wrapper { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 65%); width: min(70vw, 750px); z-index: 100; transition: transform 1.5s ease-in-out, bottom 1.5s ease-in-out; }
+.bento-wrapper.on-top { z-index: 600; }
+.bento-wrapper.reveal { transform: translate(-50%, 0); }
+.bento-wrapper.centered { bottom: 50%; transform: translate(-50%, 50%); }
+.bento-wrapper.flyout { transform: translate(-50%, -150vh); }
+.bento-box { width: 100%; display: block; filter: var(--paper-shadow); position: relative; z-index: 1; pointer-events: none; }
+.bento-slot { position: absolute; left: 16%; top: 18%; width: 68%; height: 56%; z-index: 2; }
+.bento-lid { position: absolute; left: 0; top: -100%; opacity: 0; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; z-index: 10; pointer-events: none; }
+.bento-lid.drop { opacity: 1; transform: translateY(100%); }
+
+.bento-stamp { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(2.5); opacity: 0; z-index: 15; font-family: "Special Elite", cursive; color: #c22e2e; border: 4px solid #c22e2e; border-radius: 6px 2px 7px 4px; padding: 12px 30px; font-size: 36px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; pointer-events: none; mix-blend-mode: multiply; text-shadow: 0px 0px 1px rgba(194, 46, 46, 0.4); box-shadow: inset 0 0 2px rgba(194, 46, 46, 0.2), 0 0 2px rgba(194, 46, 46, 0.2); transition: transform 0.4s cubic-bezier(0.4, 2.0, 0.4, 1), opacity 0.3s ease-in; }
+.bento-stamp.stamped { opacity: 0.85; transform: translate(-50%, -50%) scale(1) rotate(var(--stamp-rot, -10deg)); }
+
+.bento-wrapper.error { animation: shakeError 0.4s; }
+@keyframes shakeError { 0%, 100% { transform: translate(-50%, 65%); filter: none; } 50% { transform: translate(-50%, 65%) translateX(10px); filter: drop-shadow(0 0 10px red); } }
+
+.hint-banner { position: absolute; top: 20px; left: 50%; transform: translate(-50%, -10px); opacity: 0; z-index: 700; padding: 10px 25px; background: #fff; border: 2px solid #000; border-radius: 30px; font-size: 14px; font-style: italic; transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+.hint-banner.show { opacity: 1; transform: translate(-50%, 0); }
+.status-terminal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 700; color: #fff; font-size: 24px; text-shadow: 0 2px 4px #000; font-family: "Space Mono", monospace; }
+
+/* =========================================
+   打印机专属样式 (修复截断 + 复古排版)
+   ========================================= */
+.print-only { display: none; }
+
+@media print {
+  /* 隐藏所有游戏UI元素 */
+  #app { display: none !important; }
+  
+  /* 清除默认边距，防止热敏打印时出现多余空白或被裁切 */
+  body, html { 
+    background: white !important; 
+    margin: 0 !important; 
+    padding: 0 !important; 
+    color: black !important;
+  }
+
+  /* 佳博58mm机器的实际打印宽度约为48mm */
+  #receipt-ticket {
+    display: block !important;
+    width: 48mm !important; 
+    margin: 0 auto !important; 
+    padding: 0 0 10px 0 !important;
+    font-family: 'Space Mono', monospace !important;
+    font-size: 11px !important;
+
+    /* 【终极修复：物理欺骗】
+       强行把最大高度设定为一个极大的数值。这样 Chrome 就会认为
+       这是一个超级长的单页，而不会在中间强制分页把内容截断！
+       机器打完内容自己就会停下来。Y轴没了的问题彻底解决！ */
+    height: auto !important;
+    max-height: 3000mm !important; 
+    overflow: visible !important;
+    
+    /* 辅助属性：防止在某些系统下被分页切断 */
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* 小票排版细节 */
+  .ticket-header { text-align: center; margin-bottom: 5px; }
+  .ticket-header h1 { font-size: 16px; margin: 0 0 5px 0; letter-spacing: -0.5px; }
+  .ticket-header p { margin: 2px 0; font-size: 10px; }
+  
+  .ticket-meta { margin-top: 5px; }
+  .ticket-meta p { margin: 2px 0; font-size: 10px; text-align: left; }
+  
+  .ticket-body .label { font-weight: bold; margin-top: 10px; font-size: 11px; text-align: left; }
+  #print-guest-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 16px; margin: 5px 0; text-align: center; }
+  
+  /* 植物名单变为紧凑段落排列，不再换行占用大量空间 */
+  .compact-list {
+    font-size: 10px;
+    line-height: 1.4;
+    text-align: center;
+    margin: 5px 0;
+  }
+  
+  .ticket-svg { text-align: center; margin: 10px 0; }
+  
+  /* 确保二维码区域不会被强制分页切断 */
+  .ticket-footer { text-align: center; margin-top: 15px; font-size: 10px; page-break-inside: avoid !important; }
+  .coords { font-size: 10px; text-align: center; margin: 4px 0; opacity: 0.9; }
+  .divider { border-top: 1px dashed black; margin: 8px 0; width: 100%; }
+}
